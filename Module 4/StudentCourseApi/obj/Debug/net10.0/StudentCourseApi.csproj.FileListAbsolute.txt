@@ -18,7 +18,6 @@
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/scopedcss/bundle/StudentCourseApi.styles.css
-/Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/compressed/roascqcrku-{0}-ssc9ll3eu5-ssc9ll3eu5.gz
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/staticwebassets.build.json
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/staticwebassets.development.json
@@ -29,3 +28,4 @@
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/StudentCourseApi.pdb
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/StudentCourseApi.genruntimeconfig.cache
 /Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/ref/StudentCourseApi.dll
+/Users/delaneyyeakle/Downloads/Survey of Programming Languages/Module 4/StudentCourseApi/obj/Debug/net10.0/compressed/roascqcrku-{0}-5fydt4r803-5fydt4r803.gz

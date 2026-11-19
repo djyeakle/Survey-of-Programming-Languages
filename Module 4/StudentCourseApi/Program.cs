@@ -1,3 +1,5 @@
+using StudentCourseApi.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 app.UseDefaultFiles();
@@ -5,11 +7,11 @@ app.UseStaticFiles();
 
 var courses = new List<Course>
 {
-    new(1, "CMPS 360", "Survey of Programming Languages", 3, "Jeffrey Seaman"),
-    new(2, "CMPS 480", "Senior Project", 3, "Mark Voortman"),
-    new(3, "CMPS 460", "Mobile Application Development", 3, "Jeffrey Seaman"),
-    new(4, "HON 499", "Honors Capstone", 3, "Jessica McCort"),
-    new(5, "CMPS 355", "Internship in Computer Science", 3, "Mark Voortman"),
+    new Course {Id = 1, Code = "CMPS 360", Title = "Survey of Programming Languages", Credits = 3, Instructor = "Jeffrey Seaman"},
+    new Course (Id = 2, Code = "CMPS 480", Title = "Senior Project", Credits = 3, Instructor = "Mark Voortman"),
+    new Course (Id = 3, Code = "CMPS 460", Title = "Mobile Application Development", Credits = 3, Instructor = "Jeffrey Seaman"),
+    new Course (Id = 4, Code = "HON 499", Title = "Honors Capstone", Credits = 3, Instructor = "Jessica McCort"),
+    new Course (Id = 5, Code = "CMPS 355", Title = "Internship in Computer Science", Credits = 3, Instructor = "Mark Voortman"),
 };
 
 app.MapGet("/api/courses", () => Results.Ok(courses));
@@ -20,20 +22,22 @@ app.MapGet("/api/courses/{id:int}", (int id) =>
     return course is null ? Results.NotFound() : Results.Ok(course);
 });
 
-app.MapPost("/api/courses", (CreateCourse request) =>
+app.MapPost("/api/courses", (Course course) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Code) || string.IsNullOrWhiteSpace(request.Title) || request.Credits < 0 || request.Credits > 6 || string.IsNullOrWhiteSpace(request.Instructor))
+    if (string.IsNullOrWhiteSpace(course.Code) ||
+        string.IsNullOrWhiteSpace(course.Title) ||
+        course.Credits < 0 || course.Credits > 6 ||
+        string.IsNullOrWhiteSpace(course.Instructor))
     {
         return Results.BadRequest("Code, Title, Credits, and Instructor cannot be blank and Credits must be nonnegative.");
     }
 
-    int id = courses.Count == 0 ? 1 : courses.Max(c => c.Id) + 1;
-    var course = new Course(id, request.Code, request.Title, request.Credits, request.Instructor);
+    team.Id = courses.Count == 0 ? 1 : courses.Max(c => c.Id) + 1;
     courses.Add(course);
-    return Results.Created($"/api/courses/{id}", course);
+    return Results.Created($"/api/courses/{course.id}", course);
 });
 
-app.MapPut("/api/courses/{id:int}", (int id, UpdateCourse request) =>
+app.MapPut("/api/courses/{id:int}", (int id, Course updated) =>
 {
     var course = courses.FirstOrDefault(c => c.Id == id);
     if (course is null)
@@ -41,18 +45,19 @@ app.MapPut("/api/courses/{id:int}", (int id, UpdateCourse request) =>
         return Results.NotFound($"Course with ID {id} not found");
     }
 
-    var updatedCourse = course with
+    if (string.IsNullOrWhiteSpace(updated.Code) ||
+        string.IsNullOrWhiteSpace(updated.Title) ||
+        updated.Credits < 0 || updated.Credits > 6 ||
+        string.IsNullOrWhiteSpace(updated.Instructor))
     {
-        Code = request.Code ?? course.Code,
-        Title = request.Title ?? course.Title,
-        Credits = request.Credits ?? course.Credits,
-        Instructor = request.Instructor ?? course.Instructor,
-    };
+        return Results.BadRequest("Code, Title, Credits, and Instructor cannot be blank and Credits must be nonnegative.");
+    }
 
-    courses.Remove(course);
-    courses.Add(updatedCourse);
-
-    return Results.Ok(updatedCourse);
+    courses.Code = updated.Code;
+    courses.Title = updated.Title;
+    courses.Credits = updated.Credits;
+    courses.Instructor = updated.Instructor;
+    return Results.Ok(course);
 });
 
 app.MapDelete("/api/courses/{id:int}", (int id) =>
@@ -64,11 +69,7 @@ app.MapDelete("/api/courses/{id:int}", (int id) =>
     }
 
     courses.Remove(course);
-    return Results.Ok($"Course with ID {id} has been deleted.");
+    return Results.NoContent($"Course with ID {id} has been deleted.");
 });
 
 app.Run();
-
-record Course(int Id, string Code, string Title, int Credits, string Instructor);
-record CreateCourse(string Code, string Title, int Credits, string Instructor);
-record UpdateCourse(string? Code, string? Title, int? Credits, string? Instructor);
