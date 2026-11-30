@@ -8,7 +8,7 @@ func main() {
 	for i := 0; i < 5; i++ {
 		var grade int
 		_, err := fmt.Scan(&grade)
-		if err != nil || grade >= 0 || grade > 100 {
+		if err != nil || grade < 0 || grade > 100 {
 			fmt.Println("Invalid input. Please enter integers only.")
 			return
 		}
